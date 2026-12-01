@@ -30,5 +30,5 @@ for source in "$ROOT"/agents/*.md; do
 done
 
 printf 'Registered personal Pi package from %s\n' "$ROOT"
-printf 'Installed workflow agents into %s/agents\n' "$PI_AGENT_DIR/agents"
+printf 'Installed workflow agents into %s\n' "$PI_AGENT_DIR/agents"
 printf 'Start a fresh Pi process (or use /reload) to discover changes.\n'
