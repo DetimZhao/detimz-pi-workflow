@@ -1,5 +1,5 @@
 ---
-name: review
+name: detimz-review
 description: Independently review an implementation or diff. Use before completion or when the user asks for a code review.
 ---
 

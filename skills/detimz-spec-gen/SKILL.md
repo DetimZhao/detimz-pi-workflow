@@ -1,12 +1,12 @@
 ---
-name: spec-gen
+name: detimz-spec-gen
 description: Generate an implementation spec from settled decisions. Use when work is scoped and ready for agent handoff.
 ---
 
 # Specification generation
 
 The `guide` agent uses this skill to turn settled decisions into executable
-handoffs. Read `wayfinder/MAP.md` when it exists; do not invent missing requirements. If the request is large or ambiguous and has no sufficient map, stop and route to `wayfinder-detimz`.
+handoffs. Read `wayfinder/MAP.md` when it exists; do not invent missing requirements. If the request is large or ambiguous and has no sufficient map, stop and route to `detimz-wayfinder`.
 
 ## Output
 

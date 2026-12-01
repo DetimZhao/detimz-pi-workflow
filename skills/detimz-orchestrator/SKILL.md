@@ -1,5 +1,5 @@
 ---
-name: orchestrator
+name: detimz-orchestrator
 description: Execute an accepted spec with subagents, parallel work, tests, review, and repair. Use when scoped work is ready to implement.
 ---
 
@@ -56,7 +56,7 @@ Serialize shared architectural decisions, edits to the same files, integration, 
 
 ## Completion gate
 
-Do not report success until every acceptance criterion is addressed, relevant checks pass, review findings are resolved or explicitly accepted, and the final diff contains no accidental files. Distinguish verified facts from model-level observations and blocked checks. For independent completion checks use `verify`; for an independent diff review use `review`. For the user-facing checklist and status format, use `detimz-help`.
+Do not report success until every acceptance criterion is addressed, relevant checks pass, review findings are resolved or explicitly accepted, and the final diff contains no accidental files. Distinguish verified facts from model-level observations and blocked checks. For independent completion checks use `detimz-verify`; for an independent diff review use `detimz-review`. For the user-facing checklist and status format, use `detimz-help`.
 
 The final report must include exactly one terminal outcome:
 

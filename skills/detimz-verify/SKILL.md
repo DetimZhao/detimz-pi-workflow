@@ -1,5 +1,5 @@
 ---
-name: verify
+name: detimz-verify
 description: Verify an implementation against its spec and report evidence. Use before handoff or when completion needs an independent check.
 ---
 

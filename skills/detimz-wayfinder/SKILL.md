@@ -1,5 +1,5 @@
 ---
-name: wayfinder-detimz
+name: detimz-wayfinder
 description: Clarify large or ambiguous work with a human-guided Markdown decision map. Use before specifying work with unresolved scope or decisions.
 ---
 
@@ -49,7 +49,7 @@ The map may be committed or kept local according to the user's project preferenc
 4. Present the current frontier of decisions, with a recommendation for each. Ask the human to settle them.
 5. Update the map only with decisions the human has actually confirmed. Keep unresolved possibilities in `Open decisions` or `Not yet specified`.
 6. Recompute the frontier after each response. Do not pretend the design is settled while decisions remain silently assumed.
-7. When the route is clear, stop planning and hand off to `spec-gen`.
+7. When the route is clear, stop planning and hand off to `detimz-spec-gen`.
 
 Wayfinder is not implementation. Do not edit production code, resolve multiple major decision branches by assumption, or silently turn a proposed answer into a settled decision.
 

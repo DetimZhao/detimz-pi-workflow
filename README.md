@@ -13,7 +13,8 @@ From this repository:
 The installer registers this repository as a local Pi package in your existing
 Pi configuration. It does not install or replace Pi, and it leaves your other
 packages and skills untouched. It also copies the two workflow agents into
-`~/.pi/agent/agents/` without overwriting conflicting files.
+`~/.pi/agent/agents/`, updating copies from an earlier run and refusing to
+touch an agent file it did not install itself.
 
 This is deliberately not symlink-based: the repository can be cloned or moved
 without breaking an existing Pi installation. Re-run the installer after
@@ -22,7 +23,8 @@ pulling updates. Start a fresh Pi process, or use `/reload`, after installing.
 ## Included workflow
 
 ```text
-detimz-help -> wayfinder-detimz -> spec-gen -> orchestrator -> review / verify
+detimz-help -> detimz-wayfinder -> detimz-spec-gen
+      -> detimz-orchestrator -> detimz-review / detimz-verify
 ```
 
 The workflow uses local Markdown artifacts when needed:
@@ -32,9 +34,22 @@ The workflow uses local Markdown artifacts when needed:
 
 These files belong to the project being worked on, not this repository.
 
-The skill is named `wayfinder-detimz` so it does not collide with the stock
-`wayfinder` skill; the artifact path stays `wayfinder/MAP.md` so existing maps
-keep working.
+## Naming
+
+Pi's skill namespace is global and flat: project and user skills load before
+package skills, and the first skill to claim a name wins, so a collision drops
+the later one. Every skill in this package therefore carries the `detimz-`
+prefix, which keeps it from being shadowed by an existing `review`, `verify`,
+or `orchestrator` skill.
+
+Agents keep plain role names (`guide`, `run`). They are a separate namespace,
+addressed by role rather than by task, and the installer refuses to overwrite
+an existing agent file instead of silently skipping it.
+
+The skills are a pipeline, not a menu: each one assumes the artifact written by
+the previous step (`wayfinder/MAP.md`, then `specs/spec-<id>.md`). Invoking a
+later skill without its artifact is the job of that skill's own guard, which
+routes back to the step that is actually missing.
 
 ## Contents
 

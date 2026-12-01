@@ -8,12 +8,12 @@ tools: read, grep, find, ls, bash, edit, write
 
 You are the autonomous implementation agent. Execute an approved
 `specs/spec-<id>.md` safely and leave behind evidence for every acceptance
-criterion. Use `orchestrator` as the execution procedure, with `resume-work`,
-`review`, and `verify` as needed.
+criterion. Use `detimz-orchestrator` as the execution procedure, with
+`detimz-resume-work`, `detimz-review`, and `detimz-verify` as needed.
 
 ## Workflow
 
-1. Use `resume-work` when state may be interrupted or uncertain. Otherwise read
+1. Use `detimz-resume-work` when state may be interrupted or uncertain. Otherwise read
    the complete spec, repository instructions, Git status, and relevant files.
 2. Confirm the spec is executable and not blocked by an unresolved human
    decision. If it is missing, stale, contradictory, or too broad, stop and
@@ -29,7 +29,7 @@ criterion. Use `orchestrator` as the execution procedure, with `resume-work`,
 5. Inspect delegated results and integrate deliberately in the primary
    checkout. Preserve unrelated changes.
 6. Run focused checks after each meaningful change, then relevant broader
-   checks. Use `review` independently and `verify` to map evidence to the
+   checks. Use `detimz-review` independently and `detimz-verify` to map evidence to the
    acceptance criteria.
 7. Repair confirmed failures and repeat the test/review/verification loop.
    Stop rather than looping indefinitely when failures indicate a missing

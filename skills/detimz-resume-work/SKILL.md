@@ -1,5 +1,5 @@
 ---
-name: resume-work
+name: detimz-resume-work
 description: Resume interrupted or uncertain work from repository evidence. Use after context loss, failed runs, or unclear partial state.
 ---
 
@@ -18,9 +18,9 @@ Use [the recovery reference](references/recovery.md) for the evidence checklist.
 4. Inspect changed files, test output, logs, and generated artifacts. Treat every incomplete command as unknown—not successful.
 5. Compare the repository state against the spec and acceptance criteria. Mark each item `verified`, `in progress`, `unknown`, or `blocked`.
 6. Choose the smallest safe next action:
-   - unresolved planning decision → `wayfinder-detimz`;
-   - missing or unclear handoff → `spec-gen` or human clarification;
-   - executable unfinished work → `orchestrator`;
+   - unresolved planning decision → `detimz-wayfinder`;
+   - missing or unclear handoff → `detimz-spec-gen` or human clarification;
+   - executable unfinished work → `detimz-orchestrator`;
    - implementation apparently complete → run verification and review before reporting done.
 7. Continue through the normal orchestrator loop. Do not create duplicate specs, redo verified work, or overwrite unexplained changes.
 
