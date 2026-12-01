@@ -13,7 +13,7 @@ for detailed routing or checklists.
 ## Quick routing
 
 - Small, clear request: implement directly and verify.
-- Large, ambiguous, or unscoped request: use `wayfinder`.
+- Large, ambiguous, or unscoped request: use `wayfinder-detimz`.
 - Settled map: use `spec-gen`.
 - Accepted executable spec: use `orchestrator`.
 - Interrupted or uncertain state: use `resume-work`.

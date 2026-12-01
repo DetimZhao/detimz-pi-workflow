@@ -18,7 +18,7 @@ Use [the recovery reference](references/recovery.md) for the evidence checklist.
 4. Inspect changed files, test output, logs, and generated artifacts. Treat every incomplete command as unknown—not successful.
 5. Compare the repository state against the spec and acceptance criteria. Mark each item `verified`, `in progress`, `unknown`, or `blocked`.
 6. Choose the smallest safe next action:
-   - unresolved planning decision → `wayfinder`;
+   - unresolved planning decision → `wayfinder-detimz`;
    - missing or unclear handoff → `spec-gen` or human clarification;
    - executable unfinished work → `orchestrator`;
    - implementation apparently complete → run verification and review before reporting done.

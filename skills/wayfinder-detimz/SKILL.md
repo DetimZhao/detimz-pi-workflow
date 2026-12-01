@@ -1,5 +1,5 @@
 ---
-name: wayfinder
+name: wayfinder-detimz
 description: Clarify large or ambiguous work with a human-guided Markdown decision map. Use before specifying work with unresolved scope or decisions.
 ---
 

@@ -5,7 +5,7 @@
 ```text
 request
   -> classify
-  -> wayfinder (only if large, ambiguous, or unscoped)
+  -> wayfinder-detimz (only if large, ambiguous, or unscoped)
   -> spec-gen
   -> orchestrator
   -> verify/review/repair loop
@@ -19,7 +19,7 @@ This is a loop, not a waterfall. Missing decisions return to Wayfinder; failed c
 | Situation | Action |
 |---|---|
 | Small and clear | Direct implementation plus verification |
-| Large, ambiguous, or unscoped | Read/update `wayfinder/MAP.md` with `wayfinder` |
+| Large, ambiguous, or unscoped | Read/update `wayfinder/MAP.md` with `wayfinder-detimz` |
 | Decisions settled | Generate bounded `specs/spec-<id>.md` with `spec-gen` |
 | Spec executable | Run `orchestrator` |
 | Interrupted or unexplained partial state | Run `resume-work` |

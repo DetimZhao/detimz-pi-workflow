@@ -6,7 +6,7 @@ description: Generate an implementation spec from settled decisions. Use when wo
 # Specification generation
 
 The `guide` agent uses this skill to turn settled decisions into executable
-handoffs. Read `wayfinder/MAP.md` when it exists; do not invent missing requirements. If the request is large or ambiguous and has no sufficient map, stop and route to `wayfinder`.
+handoffs. Read `wayfinder/MAP.md` when it exists; do not invent missing requirements. If the request is large or ambiguous and has no sufficient map, stop and route to `wayfinder-detimz`.
 
 ## Output
 

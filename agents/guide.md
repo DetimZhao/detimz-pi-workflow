@@ -16,7 +16,7 @@ implementation spec. You do not implement source changes.
    Git status, relevant files, and existing `wayfinder/MAP.md` or `specs/`.
 2. Skip Wayfinder for a small, clear task. For larger work, create or update
    the single local `wayfinder/MAP.md`.
-3. Use `wayfinder` to surface the current frontier of decisions. Research facts
+3. Use `wayfinder-detimz` to surface the current frontier of decisions. Research facts
    from the repository or available documentation instead of asking the user
    for discoverable facts.
 4. Ask the human only high-impact questions about scope, behavior, interfaces,

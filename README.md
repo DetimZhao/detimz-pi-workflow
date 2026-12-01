@@ -22,7 +22,7 @@ pulling updates. Start a fresh Pi process, or use `/reload`, after installing.
 ## Included workflow
 
 ```text
-detimz-help -> wayfinder -> spec-gen -> orchestrator -> review / verify
+detimz-help -> wayfinder-detimz -> spec-gen -> orchestrator -> review / verify
 ```
 
 The workflow uses local Markdown artifacts when needed:
@@ -31,6 +31,10 @@ The workflow uses local Markdown artifacts when needed:
 - `specs/spec-<id>.md`
 
 These files belong to the project being worked on, not this repository.
+
+The skill is named `wayfinder-detimz` so it does not collide with the stock
+`wayfinder` skill; the artifact path stays `wayfinder/MAP.md` so existing maps
+keep working.
 
 ## Contents
 
