@@ -34,6 +34,17 @@ The workflow uses local Markdown artifacts when needed:
 
 These files belong to the project being worked on, not this repository.
 
+## Shape
+
+The skills form one spine — `detimz-spec-gen`, `detimz-orchestrator`,
+`detimz-verify` — reached from four cold entry points: `detimz-help` (routing),
+`detimz-wayfinder` (unscoped work), `detimz-review` (an existing diff), and
+`detimz-recover` (interrupted state).
+
+Only `detimz-orchestrator` hard-requires the previous artifact. `detimz-spec-gen`,
+`detimz-verify`, and `detimz-review` fall back to the stated request, label the
+basis inferred, and say which artifact is missing rather than proceeding silently.
+
 ## Naming
 
 Pi's skill namespace is global and flat: project and user skills load before
@@ -45,11 +56,6 @@ or `orchestrator` skill.
 Agents keep plain role names (`guide`, `run`). They are a separate namespace,
 addressed by role rather than by task, and the installer refuses to overwrite
 an existing agent file instead of silently skipping it.
-
-The skills are a pipeline, not a menu: each one assumes the artifact written by
-the previous step (`wayfinder/MAP.md`, then `specs/spec-<id>.md`). Invoking a
-later skill without its artifact is the job of that skill's own guard, which
-routes back to the step that is actually missing.
 
 ## Contents
 

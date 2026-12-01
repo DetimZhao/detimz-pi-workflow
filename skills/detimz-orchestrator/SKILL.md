@@ -1,11 +1,11 @@
 ---
 name: detimz-orchestrator
-description: Execute an accepted spec with subagents, parallel work, tests, review, and repair. Use when scoped work is ready to implement.
+description: Execute an accepted spec with subagents, parallel work, tests, review, and repair. Use only when a scoped spec exists; otherwise route to detimz-spec-gen.
 ---
 
 # Orchestrator
 
-The `run` agent uses this skill for autonomous execution. Implement an accepted spec to verified completion. This skill is compatible with Pi subagents but describes responsibilities generically: use the available delegation mechanism, and fall back to ordinary agent work when no subagent package is available.
+The `run` agent uses this skill for autonomous execution. It requires an accepted spec: with no spec, stop and route to `detimz-spec-gen` instead of planning or implementing from the request. Implement an accepted spec to verified completion. This skill is compatible with Pi subagents but describes responsibilities generically: use the available delegation mechanism, and fall back to ordinary agent work when no subagent package is available.
 
 The orchestrator is a coordinator, not the place where every investigation is performed. Prefer enthusiastic, useful fan-out: delegate repository exploration, design alternatives, implementation slices, test diagnosis, and independent review to focused subagents. Keep the main context as a small control plane containing the spec, task graph, compact agent summaries, decisions, failures, and final evidence. Do not paste large file dumps, full logs, or entire subagent conversations into the main context unless a specific excerpt is needed to decide or integrate.
 

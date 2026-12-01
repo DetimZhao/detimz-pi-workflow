@@ -1,9 +1,9 @@
 ---
-name: detimz-resume-work
-description: Resume interrupted or uncertain work from repository evidence. Use after context loss, failed runs, or unclear partial state.
+name: detimz-recover
+description: Reconstruct interrupted or uncertain work from repository evidence. Use after context loss, failed runs, or unclear partial state.
 ---
 
-# Resume work
+# Recover work
 
 The `run` agent uses this skill when execution is interrupted or uncertain.
 Reconstruct the current state before acting. This skill is the recovery layer for the whole workflow, not a second implementation process.

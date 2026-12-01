@@ -16,7 +16,7 @@ for detailed routing or checklists.
 - Large, ambiguous, or unscoped request: use `detimz-wayfinder`.
 - Settled map: use `detimz-spec-gen`.
 - Accepted executable spec: use `detimz-orchestrator`.
-- Interrupted or uncertain state: use `detimz-resume-work`.
+- Interrupted or uncertain state: use `detimz-recover`.
 - Apparent completion: use `detimz-verify`, then report the checklist.
 
 Do not create a map or spec merely because help was requested. Inspect the repository and current artifacts first.

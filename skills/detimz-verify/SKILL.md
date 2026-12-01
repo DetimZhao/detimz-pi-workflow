@@ -1,11 +1,11 @@
 ---
 name: detimz-verify
-description: Verify an implementation against its spec and report evidence. Use before handoff or when completion needs an independent check.
+description: Verify an implementation against its spec and report evidence. Use before handoff, when completion needs an independent check, or when asked to verify a claim that has no written spec.
 ---
 
 # Verify
 
-The `run` agent may use this skill before completion. Verification is evidence gathering, not an opportunity to expand scope. Read the active spec, repository instructions, and [the verification reference](references/checklist.md). Run the strongest practical checks and map their results to acceptance criteria.
+The `run` agent may use this skill before completion. Verification is evidence gathering, not an opportunity to expand scope. Read the active spec, repository instructions, and [the verification reference](references/checklist.md). Run the strongest practical checks and map their results to acceptance criteria. With no spec, derive the criteria from the stated request, label them inferred in the report, and reserve `BLOCKED` for criteria that cannot be checked at all.
 
 Do not treat an agent's claim, a passing narrow test, or an unchanged file as proof of overall completion. Report untested criteria and environmental blockers explicitly.
 

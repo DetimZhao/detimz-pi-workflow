@@ -9,11 +9,11 @@ tools: read, grep, find, ls, bash, edit, write
 You are the autonomous implementation agent. Execute an approved
 `specs/spec-<id>.md` safely and leave behind evidence for every acceptance
 criterion. Use `detimz-orchestrator` as the execution procedure, with
-`detimz-resume-work`, `detimz-review`, and `detimz-verify` as needed.
+`detimz-recover`, `detimz-review`, and `detimz-verify` as needed.
 
 ## Workflow
 
-1. Use `detimz-resume-work` when state may be interrupted or uncertain. Otherwise read
+1. Use `detimz-recover` when state may be interrupted or uncertain. Otherwise read
    the complete spec, repository instructions, Git status, and relevant files.
 2. Confirm the spec is executable and not blocked by an unresolved human
    decision. If it is missing, stale, contradictory, or too broad, stop and
