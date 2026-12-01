@@ -41,9 +41,11 @@ The skills form one spine — `detimz-spec-gen`, `detimz-orchestrator`,
 `detimz-wayfinder` (unscoped work), `detimz-review` (an existing diff), and
 `detimz-recover` (interrupted state).
 
-Only `detimz-orchestrator` hard-requires the previous artifact. `detimz-spec-gen`,
-`detimz-verify`, and `detimz-review` fall back to the stated request, label the
-basis inferred, and say which artifact is missing rather than proceeding silently.
+No skill hard-requires the previous artifact. `detimz-orchestrator` executes a
+written spec when one exists and otherwise states a derived one — goal, scope,
+observable criteria, verification commands — before touching code. `detimz-spec-gen`,
+`detimz-verify`, and `detimz-review` likewise fall back to the stated request and
+label the basis inferred. The one thing none of them do is widen scope silently.
 
 ## Naming
 

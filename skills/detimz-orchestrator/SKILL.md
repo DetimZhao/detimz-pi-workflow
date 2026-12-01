@@ -1,11 +1,11 @@
 ---
 name: detimz-orchestrator
-description: Execute an accepted spec with subagents, parallel work, tests, review, and repair. Use only when a scoped spec exists; otherwise route to detimz-spec-gen.
+description: Execute scoped work with subagents, parallel work, tests, review, and repair. Use when work is ready to implement, with or without a written spec.
 ---
 
 # Orchestrator
 
-The `run` agent uses this skill for autonomous execution. It requires an accepted spec: with no spec, stop and route to `detimz-spec-gen` instead of planning or implementing from the request. Implement an accepted spec to verified completion. This skill is compatible with Pi subagents but describes responsibilities generically: use the available delegation mechanism, and fall back to ordinary agent work when no subagent package is available.
+The `run` agent uses this skill for autonomous execution. It defines how implementation work is carried out, not whether it may start: with a spec, execute it as written; without one, state a working spec first and then execute that. If the request is too broad or ambiguous to state one, route to `detimz-wayfinder` or ask the human. This skill is compatible with Pi subagents but describes responsibilities generically: use the available delegation mechanism, and fall back to ordinary agent work when no subagent package is available.
 
 The orchestrator is a coordinator, not the place where every investigation is performed. Prefer enthusiastic, useful fan-out: delegate repository exploration, design alternatives, implementation slices, test diagnosis, and independent review to focused subagents. Keep the main context as a small control plane containing the spec, task graph, compact agent summaries, decisions, failures, and final evidence. Do not paste large file dumps, full logs, or entire subagent conversations into the main context unless a specific excerpt is needed to decide or integrate.
 
@@ -16,19 +16,19 @@ Fan-out must be purposeful rather than indiscriminate. Give each subagent a narr
 The orchestrator may inspect files, delegate discovery, edit code, run checks, request review, fix findings, and repeat until the acceptance criteria pass. It must stop and ask the human for:
 
 - contradictory or missing requirements;
-- a scope, product, or architecture decision absent from the spec;
+- a scope, product, or architecture decision that neither the spec nor the request settles;
 - credentials or external access;
 - destructive or irreversible operations;
 - repeated failures showing the spec or approach is wrong;
 - an acceptance criterion that cannot be objectively verified.
 
-Never silently revise the spec. Record the blocker and route back to Wayfinder or the human.
+Never widen scope silently, with or without a written spec: state a derived criterion before acting on it, and record the blocker rather than guessing at a missing decision.
 
 ## Execution loop
 
 See [the execution reference](references/execution.md) for delegation and context-management details.
 
-1. Read the complete spec, repository instructions, and current Git status. Keep this initial read targeted; do not ingest unrelated files.
+1. Read repository instructions and current Git status. Read the complete spec when one exists. With no spec, state a working one from the request — goal, scope, observable acceptance criteria, and the commands that verify them — and label it derived. Keep this initial read targeted; do not ingest unrelated files.
 2. Build a small task graph and delegate broad repository discovery to multiple focused scouts in parallel. Ask for concise findings with paths, symbols, risks, and recommended next actions.
 3. Synthesize the discovery reports in the main context, identify independent implementation slices, and delegate them in parallel. Give each agent a narrow prompt, expected files, constraints, and verification command.
 4. Use isolated worktrees when parallel edits could conflict. For read-only work and non-overlapping edits, use the available subagent mechanism without unnecessary serialization.
@@ -65,4 +65,4 @@ The final report must include exactly one terminal outcome:
 DONE
 ```
 
-Emit `DONE` only when every acceptance criterion is `pass` or explicitly `not applicable`, relevant checks passed, review findings are resolved or explicitly accepted, the final diff and repository status were inspected, and no human decision, credential, or external access is required. If work cannot continue without human input, emit `BLOCKED` instead and state the exact blocker and required action. Do not emit either terminal outcome while work remains in progress or verification is unknown.
+Emit `DONE` only when the acceptance criteria were stated before implementation (written or derived), every one is `pass` or explicitly `not applicable`, relevant checks passed, review findings are resolved or explicitly accepted, the final diff and repository status were inspected, and no human decision, credential, or external access is required. If work cannot continue without human input, emit `BLOCKED` instead and state the exact blocker and required action. Do not emit either terminal outcome while work remains in progress or verification is unknown.

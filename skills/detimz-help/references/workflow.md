@@ -22,6 +22,7 @@ This is a loop, not a waterfall. Missing decisions return to Wayfinder; failed c
 | Large, ambiguous, or unscoped | Read/update `wayfinder/MAP.md` with `detimz-wayfinder` |
 | Decisions settled | Generate bounded `specs/spec-<id>.md` with `detimz-spec-gen` |
 | Spec executable | Run `detimz-orchestrator` |
+| Clear work, no written spec | Run `detimz-orchestrator`; it states a derived spec before acting |
 | Interrupted or unexplained partial state | Run `detimz-recover` |
 | Implementation appears complete | Run `detimz-verify` and, where useful, `detimz-review` |
 

@@ -12,10 +12,10 @@ for detailed routing or checklists.
 
 ## Quick routing
 
-- Small, clear request: implement directly and verify.
+- Small, clear request: run `detimz-orchestrator`, which states a derived spec, then verify.
 - Large, ambiguous, or unscoped request: use `detimz-wayfinder`.
 - Settled map: use `detimz-spec-gen`.
-- Accepted executable spec: use `detimz-orchestrator`.
+- Accepted executable spec, or clear work with no written one: use `detimz-orchestrator`. It executes a spec when present and derives one from the request when not.
 - Interrupted or uncertain state: use `detimz-recover`.
 - Apparent completion: use `detimz-verify`, then report the checklist.
 
