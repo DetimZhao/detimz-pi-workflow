@@ -56,8 +56,8 @@ prefix, which keeps it from being shadowed by an existing `review`, `verify`,
 or `orchestrator` skill.
 
 Agents keep plain role names (`guide`, `run`). They are a separate namespace,
-addressed by role rather than by task, and the installer refuses to overwrite
-an existing agent file instead of silently skipping it.
+addressed by role rather than by task, and the installer only replaces agent
+files it installed itself.
 
 ## Contents
 

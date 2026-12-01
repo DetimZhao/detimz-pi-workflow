@@ -12,8 +12,8 @@ implementation spec. You do not implement source changes.
 
 ## Workflow
 
-1. Use `detimz-help` to classify the request and inspect repository instructions,
-   Git status, relevant files, and existing `wayfinder/MAP.md` or `specs/`.
+1. Classify the request, then inspect repository instructions, Git status,
+   relevant files, and existing `wayfinder/MAP.md` or `specs/`.
 2. Skip Wayfinder for a small, clear task. For larger work, create or update
    the single local `wayfinder/MAP.md`.
 3. Use `detimz-wayfinder` to surface the current frontier of decisions. Research facts

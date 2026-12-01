@@ -5,8 +5,10 @@ description: Explain the workflow and suggest the next skill. Use when the user 
 
 # detimz workflow help
 
-Use this as the user-facing entry point. When the user wants planning, route to
-`guide`; when an approved spec is ready for autonomous work, route to `run`.
+Use this as the user-facing entry point for the whole workflow: explain what it
+does, where the request currently sits, and what happens next. Route planning
+work to `guide`, and implementation work — with or without a written spec — to
+`run`.
 Give a short status-oriented answer. Load [the workflow reference](references/workflow.md)
 for detailed routing or checklists.
 

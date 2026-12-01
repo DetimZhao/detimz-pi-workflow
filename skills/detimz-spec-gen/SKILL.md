@@ -8,6 +8,8 @@ description: Generate an implementation spec from settled decisions. Use when wo
 The `guide` agent uses this skill to turn settled decisions into executable
 handoffs. Read `wayfinder/MAP.md` when it exists; do not invent missing requirements. If the request is large or ambiguous and has no sufficient map, stop and route to `detimz-wayfinder`.
 
+A single continuous run does not need this file: `detimz-orchestrator` derives a working spec in context. Write one when the work must survive a context boundary, be approved before implementation, or hand off to another agent.
+
 ## Output
 
 Create `specs/spec-<id>.md`, where `<id>` is short, stable, and unique. Keep each spec small enough for one implementation agent or one tightly coordinated group. Generate multiple specs only when their boundaries and dependencies are genuinely clear.

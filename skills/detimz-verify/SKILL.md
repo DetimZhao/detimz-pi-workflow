@@ -18,7 +18,7 @@ End the verification report with exactly one outcome:
 DONE
 ```
 
-Use `DONE` only when every acceptance criterion is `pass` or explicitly `not applicable`, all relevant checks passed, review findings are resolved or explicitly accepted, the final diff and repository status were inspected, and no human decision, credential, or external access is required. If any criterion is failed, unknown, or blocked, or human input is required, use:
+Use `DONE` only when the acceptance criteria were stated before implementation (written or derived), every one is `pass` or explicitly `not applicable`, all relevant checks passed, review findings are resolved or explicitly accepted, the final diff and repository status were inspected, and no human decision, credential, or external access is required. If any criterion is failed, unknown, or blocked, or human input is required, use:
 
 ```text
 ## Outcome

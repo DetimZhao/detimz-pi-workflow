@@ -6,7 +6,7 @@ description: Reconstruct interrupted or uncertain work from repository evidence.
 # Recover work
 
 The `run` agent uses this skill when execution is interrupted or uncertain.
-Reconstruct the current state before acting. This skill is the recovery layer for the whole workflow, not a second implementation process.
+Reconstruct the current state before acting. This skill is the recovery layer for the whole workflow, not a second implementation process. For a plain status or next-step question use `detimz-help`; this skill exists for state that is interrupted, failed, or unexplained.
 
 ## Recovery procedure
 
@@ -21,7 +21,7 @@ Use [the recovery reference](references/recovery.md) for the evidence checklist.
    - unresolved planning decision → `detimz-wayfinder`;
    - missing or unclear handoff → `detimz-spec-gen` or human clarification;
    - executable unfinished work → `detimz-orchestrator`;
-   - implementation apparently complete → run verification and review before reporting done.
+   - implementation apparently complete → `detimz-verify` and `detimz-review` before reporting done.
 7. Continue through the normal orchestrator loop. Do not create duplicate specs, redo verified work, or overwrite unexplained changes.
 
 ## Safety rules

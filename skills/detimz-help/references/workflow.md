@@ -6,7 +6,7 @@
 request
   -> classify
   -> detimz-wayfinder (only if large, ambiguous, or unscoped)
-  -> detimz-spec-gen
+  -> detimz-spec-gen (optional written handoff)
   -> detimz-orchestrator
   -> detimz-verify / detimz-review / repair loop
   -> completion report
@@ -18,15 +18,13 @@ This is a loop, not a waterfall. Missing decisions return to Wayfinder; failed c
 
 | Situation | Action |
 |---|---|
-| Small and clear | Direct implementation plus verification |
 | Large, ambiguous, or unscoped | Read/update `wayfinder/MAP.md` with `detimz-wayfinder` |
 | Decisions settled | Generate bounded `specs/spec-<id>.md` with `detimz-spec-gen` |
-| Spec executable | Run `detimz-orchestrator` |
-| Clear work, no written spec | Run `detimz-orchestrator`; it states a derived spec before acting |
+| Clear and scoped, with or without a written spec | Run `detimz-orchestrator`; it states a derived spec when none exists |
 | Interrupted or unexplained partial state | Run `detimz-recover` |
 | Implementation appears complete | Run `detimz-verify` and, where useful, `detimz-review` |
 
-`detimz-help` owns this routing. There is no separate process skill: classify the work here, then hand off to the specialized skill.
+`detimz-help` owns this routing; the procedure itself lives in `detimz-orchestrator`.
 
 ## Completion checklist
 

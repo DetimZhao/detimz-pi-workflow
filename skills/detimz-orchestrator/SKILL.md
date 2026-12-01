@@ -28,7 +28,7 @@ Never widen scope silently, with or without a written spec: state a derived crit
 
 See [the execution reference](references/execution.md) for delegation and context-management details.
 
-1. Read repository instructions and current Git status. Read the complete spec when one exists. With no spec, state a working one from the request — goal, scope, observable acceptance criteria, and the commands that verify them — and label it derived. Keep this initial read targeted; do not ingest unrelated files.
+1. Read repository instructions and current Git status. Read the complete spec when one exists. With no spec, state a working one from the request — goal, scope, observable acceptance criteria, and the commands that verify them — and label it derived. Promote it to `specs/spec-<id>.md` (or route to `detimz-spec-gen`) when the work must survive a context boundary or hand off to another agent. Keep this initial read targeted; do not ingest unrelated files.
 2. Build a small task graph and delegate broad repository discovery to multiple focused scouts in parallel. Ask for concise findings with paths, symbols, risks, and recommended next actions.
 3. Synthesize the discovery reports in the main context, identify independent implementation slices, and delegate them in parallel. Give each agent a narrow prompt, expected files, constraints, and verification command.
 4. Use isolated worktrees when parallel edits could conflict. For read-only work and non-overlapping edits, use the available subagent mechanism without unnecessary serialization.
