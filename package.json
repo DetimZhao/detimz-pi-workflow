@@ -5,6 +5,7 @@
   "description": "Personal Pi workflow skills",
   "keywords": ["pi-package"],
   "pi": {
-    "skills": ["./skills"]
+    "skills": ["./skills"],
+    "subagents": { "agents": ["./agents"] }
   }
 }

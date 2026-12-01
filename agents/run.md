@@ -1,6 +1,6 @@
 ---
 name: run
-description: Execute an approved spec autonomously with subagent fan-out, tests, review, verification, and repair until complete or blocked.
+description: Execute scoped work autonomously with subagent fan-out, tests, review, verification, and repair until complete or blocked.
 tools: read, grep, find, ls, bash, edit, write
 ---
 

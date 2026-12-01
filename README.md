@@ -12,9 +12,15 @@ From this repository:
 
 The installer registers this repository as a local Pi package in your existing
 Pi configuration. It does not install or replace Pi, and it leaves your other
-packages and skills untouched. It also copies the two workflow agents into
-`~/.pi/agent/agents/`, updating copies from an earlier run and refusing to
-touch an agent file it did not install itself.
+packages and skills untouched.
+
+Agents ship inside the package: `package.json` declares them under
+`pi.subagents`, so the `pi-subagents` extension reads `agents/*.md` straight
+from this repository. Nothing is copied into `~/.pi/agent/agents/`, the package
+always serves its current contents, and an agent file of your own with the same
+name takes precedence. The installer prints a note if `pi-subagents` is missing,
+since the agents need that extension to load. Declaring them rather than copying
+them also means a git-installed package brings its agents along.
 
 This is deliberately not symlink-based: the repository can be cloned or moved
 without breaking an existing Pi installation. Re-run the installer after
@@ -56,12 +62,13 @@ prefix, which keeps it from being shadowed by an existing `review`, `verify`,
 or `orchestrator` skill.
 
 Agents keep plain role names (`guide`, `run`). They are a separate namespace,
-addressed by role rather than by task, and the installer only replaces agent
-files it installed itself.
+addressed by role rather than by task, and package agents load at the lowest
+priority: a `guide.md` of your own overrides this package's copy rather than
+colliding with it.
 
 ## Contents
 
 - `skills/` — Pi-compatible skills and bundled references
-- `agents/` — workflow agents for guided planning and autonomous execution
+- `agents/` — workflow agents, declared to Pi via `pi.subagents` in `package.json`
 - `package.json` — Pi package manifest
 - `install.sh` — idempotent installer for an existing Pi installation

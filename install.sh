@@ -3,7 +3,6 @@ set -euo pipefail
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PI_AGENT_DIR="${PI_AGENT_DIR:-$HOME/.pi/agent}"
-mkdir -p "$PI_AGENT_DIR/agents"
 
 # Register the repository as a normal local Pi package. This updates the
 # existing Pi configuration; it does not install or replace Pi itself.
@@ -14,42 +13,36 @@ else
   exit 1
 fi
 
-# Agents are discovered from Pi's standard user agent directory rather than
-# from package skill resources. A file we have not installed before is never
-# replaced; a file installed by an earlier run of this script is updated, since
-# refusing there would make updates impossible.
-manifest="$PI_AGENT_DIR/agents/.detimz-agents"
-tmp_manifest="$manifest.tmp"
-: > "$tmp_manifest"
+# Agents ship inside the package and are declared in package.json under
+# pi.subagents, so the pi-subagents extension reads them straight from this
+# repository. No files are written outside the repo: the package always serves
+# its current contents, and a user's own guide.md/run.md takes precedence.
+if ! grep -q 'pi-subagents' "$PI_AGENT_DIR/settings.json" 2>/dev/null; then
+  printf 'Note: the workflow agents need the pi-subagents extension:\n' >&2
+  printf '  pi install npm:@tintinweb/pi-subagents\n' >&2
+fi
 
-hash_of() {
-  shasum -a 256 "$1" | awk '{print $1}'
-}
-
-for source in "$ROOT"/agents/*.md; do
-  name=$(basename "$source")
-  target="$PI_AGENT_DIR/agents/$name"
-  new_hash=$(hash_of "$source")
-
-  if [ -e "$target" ]; then
-    current_hash=$(hash_of "$target")
-    if [ "$current_hash" != "$new_hash" ]; then
-      previous_hash=$(awk -v n="$name" '$2 == n {print $1}' "$manifest" 2>/dev/null | head -1)
-      if [ "$previous_hash" != "$current_hash" ]; then
-        printf 'Refusing to replace agent not installed by this package: %s\n' "$target" >&2
-        rm -f "$tmp_manifest"
-        exit 1
-      fi
-      printf 'Updating agent installed by an earlier run: %s\n' "$target" >&2
+# Earlier versions of this installer copied the agents into the user agent
+# directory. Remove those copies only when they are still byte-identical to what
+# was copied, so an edited file is left alone with a warning.
+legacy="$PI_AGENT_DIR/agents/.detimz-agents"
+if [ -f "$legacy" ]; then
+  while read -r hash name; do
+    [ -n "$name" ] || continue
+    target="$PI_AGENT_DIR/agents/$name"
+    if [ ! -f "$target" ]; then
+      continue
     fi
-  fi
-
-  cp "$source" "$target"
-  printf '%s %s\n' "$new_hash" "$name" >> "$tmp_manifest"
-done
-
-mv "$tmp_manifest" "$manifest"
+    if [ "$(shasum -a 256 "$target" | awk '{print $1}')" = "$hash" ]; then
+      rm "$target"
+      printf 'Removed copied agent now served by the package: %s\n' "$target"
+    else
+      printf 'Left edited copy in place (takes precedence over the package): %s\n' "$target" >&2
+    fi
+  done < "$legacy"
+  rm "$legacy"
+fi
 
 printf 'Registered personal Pi package from %s\n' "$ROOT"
-printf 'Installed workflow agents into %s\n' "$PI_AGENT_DIR/agents"
+printf 'Workflow agents are provided by the package (pi.subagents)\n'
 printf 'Start a fresh Pi process (or use /reload) to discover changes.\n'
